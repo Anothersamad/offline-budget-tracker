@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Offline-first expense and budget tracker. Works without internet, syncs when online.">
+  <meta name="theme-color" content="#1a73e8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="BudgetTracker">
+  <title>Budget Tracker — Offline First</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="app-header">
+      <h1>Budget Tracker</h1>
+      <div class="sync-status" id="syncStatus">
+        <span class="status-dot offline"></span>
+        <span class="status-text">Offline</span>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="expenses">Expenses</button>
+      <button class="tab-btn" data-tab="budgets">Budgets</button>
+      <button class="tab-btn" data-tab="reports">Reports</button>
+    </nav>
+
+    <!-- Expenses Tab -->
+    <section class="tab-content active" id="tab-expenses">
+      <div class="summary-cards">
+        <div class="card card-income">
+          <span class="card-label">Income</span>
+          <span class="card-amount" id="totalIncome">₦0</span>
+        </div>
+        <div class="card card-expense">
+          <span class="card-label">Expenses</span>
+          <span class="card-amount" id="totalExpenses">₦0</span>
+        </div>
+        <div class="card card-balance">
+          <span class="card-label">Balance</span>
+          <span class="card-amount" id="totalBalance">₦0</span>
+        </div>
+      </div>
+
+      <!-- Add Transaction Form -->
+      <form id="transactionForm" class="transaction-form">
+        <div class="form-row">
+          <input type="text" id="txDescription" placeholder="Description" required autocomplete="off">
+          <input type="number" id="txAmount" placeholder="Amount" required step="0.01" min="0.01">
+        </div>
+        <div class="form-row">
+          <select id="txType" required>
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+          <select id="txCategory" required>
+            <option value="food">Food & Drinks</option>
+            <option value="transport">Transport</option>
+            <option value="utilities">Utilities</option>
+            <option value="health">Health</option>
+            <option value="education">Education</option>
+            <option value="entertainment">Entertainment</option>
+            <option value="shopping">Shopping</option>
+            <option value="housing">Housing</option>
+            <option value="salary">Salary</option>
+            <option value="business">Business</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <input type="date" id="txDate" required>
+          <button type="submit" class="btn-primary">Add</button>
+        </div>
+      </form>
+
+      <!-- Transaction List -->
+      <div class="transaction-list" id="transactionList">
+        <p class="empty-state">No transactions yet. Add one above!</p>
+      </div>
+    </section>
+
+    <!-- Budgets Tab -->
+    <section class="tab-content" id="tab-budgets">
+      <form id="budgetForm" class="budget-form">
+        <div class="form-row">
+          <select id="budgetCategory" required>
+            <option value="food">Food & Drinks</option>
+            <option value="transport">Transport</option>
+            <option value="utilities">Utilities</option>
+            <option value="health">Health</option>
+            <option value="education">Education</option>
+            <option value="entertainment">Entertainment</option>
+            <option value="shopping">Shopping</option>
+            <option value="housing">Housing</option>
+            <option value="other">Other</option>
+          </select>
+          <input type="number" id="budgetAmount" placeholder="Monthly limit" required step="0.01" min="1">
+          <button type="submit" class="btn-primary">Set</button>
+        </div>
+      </form>
+      <div class="budget-list" id="budgetList">
+        <p class="empty-state">No budgets set. Create one above!</p>
+      </div>
+    </section>
+
+    <!-- Reports Tab -->
+    <section class="tab-content" id="tab-reports">
+      <div class="report-controls">
+        <select id="reportPeriod">
+          <option value="week">This Week</option>
+          <option value="month" selected>This Month</option>
+          <option value="year">This Year</option>
+        </select>
+      </div>
+      <div class="report-chart" id="reportChart">
+        <canvas id="chartCanvas" width="350" height="250"></canvas>
+      </div>
+      <div class="report-breakdown" id="reportBreakdown">
+        <p class="empty-state">Add transactions to see reports.</p>
+      </div>
+    </section>
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="/js/db.js"></script>
+  <script src="/js/sync.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/chart.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js')
+        .then(reg => console.log('SW registered:', reg.scope))
+        .catch(err => console.error('SW registration failed:', err));
+    }
+  </script>
+</body>
+</html>
