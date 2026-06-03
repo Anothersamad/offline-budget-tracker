@@ -1,0 +1,18 @@
+{
+  "name": "offline-budget-tracker",
+  "version": "1.0.0",
+  "description": "Offline-first PWA expense/budget tracker — works without internet, syncs when online. Practical for low-connectivity regions.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "npx serve public -l 3000",
+    "build": "node build.js",
+    "lint": "npx eslint src/",
+    "start": "npx serve public -l 3000"
+  },
+  "keywords": ["pwa", "offline", "budget", "expense", "tracker"],
+  "author": "Anothersamad",
+  "license": "MIT",
+  "devDependencies": {
+    "eslint": "^8.56.0"
+  }
+}
